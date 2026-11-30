@@ -79,6 +79,14 @@ ol{margin:0;padding-left:22px}ol li{margin-bottom:4px}
 .opts button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
 #player{position:fixed;inset:0;z-index:20;background:#0E1013;color:#fff;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
 #player[hidden]{display:none}
+.duog{display:grid;grid-template-rows:1fr 1fr;gap:10px;width:100%;height:100%;min-height:0}
+.pc{display:flex;flex-direction:column;min-height:0;background:#1E2128;border:1px solid #2A2E35;border-radius:14px;padding:8px 8px 8px}
+.pc span{display:flex;justify-content:space-between;gap:8px;font:800 13px Inter,sans-serif;color:#FF5500;text-transform:uppercase;letter-spacing:.6px}.pc span small{font:500 12px Inter,sans-serif;color:#A2A8B1;text-transform:none;letter-spacing:0}
+.pc b{font:800 22px/1.1 'Barlow Condensed',sans-serif;color:#fff;margin:2px 0 6px}
+.pc img{flex:1;min-height:0;width:100%;object-fit:contain;background:#fff;border-radius:10px}.pc small.sd{color:#fff;background:#FF5500;border-radius:6px;padding:1px 8px;font-weight:700}
+#player.duo .pname,#player.duo .pk{display:none}
+#player.duo .media{margin:8px 0}
+@media (min-width:900px) and (min-aspect-ratio:5/4){.duog{grid-template-rows:auto;grid-template-columns:1fr 1fr;align-content:center}.pc img{flex:0 0 auto;height:auto;max-height:52vh}.pc b{font-size:32px}.pc span{font-size:15px}}
 #pname[data-p1]:not([data-p1=""])::before{content:attr(data-p1);display:block;font:700 13px Inter,sans-serif;color:#FF5500;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
 .ppart{display:flex;align-items:center;gap:12px;margin-top:10px;padding:6px 14px 6px 6px;width:fit-content;max-width:100%;border-radius:12px;background:#1E2128;border:1px solid #FF5500}.ppart:empty{display:none}.ppart img{width:84px;height:56px;object-fit:contain;background:#fff;border-radius:8px}.ppart span{display:flex;flex-direction:column;font:700 13px Inter,sans-serif;color:#FF5500;text-transform:uppercase;letter-spacing:.5px}.ppart b{font:700 18px Inter,sans-serif;color:#EDEEF0;text-transform:none;letter-spacing:0}.ppart small{font:500 13px Inter,sans-serif;color:#A2A8B1;text-transform:none;letter-spacing:0}
 .eq{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:6px;font:700 12px Inter,sans-serif;vertical-align:middle}.eq.db{background:#FF5500;color:#fff}.eq.bw{background:var(--line);color:var(--ink)}
@@ -481,14 +489,16 @@ function dots(all){const s=PL.S[PL.i]||{},G=DAYS[PL.day];let h='';
 function show(){const s=PL.S[PL.i];$('pday').textContent=PL.day==='F'?'Full Body':'Day '+PL.day;
  dots();
  const c=$('pchip');c.textContent=LAB[s.k];c.style.background=COL[s.k];
- $('pname').textContent=s.k==='rest'?'Rest':s.name;$('pname').dataset.p1=MODE==='g'&&s.p2?'Partner 1':'';$('psub').textContent=s.sub;
+ $('pname').textContent=s.k==='rest'?'Rest':s.name;$('pname').dataset.p1='';$('psub').textContent=s.sub;
  const ex=s.k==='rest'?(s.nx&&s.nx.ex):s.ex,m=$('pmedia');
  m.innerHTML=s.img?`<img src="img/${s.img}.jpg?v=3" alt="${s.name}" onerror="this.remove();document.getElementById('wtxt').hidden=false;document.getElementById('pcue').textContent=''"><p class="txt" id="wtxt" hidden>${s.cue}</p>`:ex?`${IM[ex.img]?`<img src="${IM[ex.img]}" alt="${ex.name}">`:`<p class="txt">${ex.name}<br><small style="color:#8A9099;font-size:14px">Picture coming soon</small></p>`}${s.k==='rest'?'<span class="lab">Next up: '+ex.name+'</span>':''}`:`<p class="txt">${s.k==='rest'?'Breathe. Shake it out.':s.cue||''}</p>`;
- {const pp=$('ppart'),q=s.k==='rest'?null:s.p2;pp.innerHTML=MODE==='g'&&q?`${IM[q.img]?`<img src="${IM[q.img]}" alt="">`:''}<span>Partner 2<b>${q.name}</b>${!(q.dose||'').includes('each side')&&s.sub.includes('side')?'<small>Keep going through the switch</small>':''}</span>`:''}
+ {const q=s.k==='rest'?null:s.p2,duo=MODE==='g'&&!!q;$('ppart').innerHTML='';pl.classList.toggle('duo',duo);
+  if(duo){const side=s.k==='switch'?'Switch sides':(s.sub.match(/(Right|Left) side/)||[''])[0],tag=x=>side?(x.dose.includes('each side')?`<small class="sd">${side}</small>`:'<small>keep going</small>'):'',card=(lab,x)=>`<div class="pc"><span>${lab}${tag(x)}</span><b>${x.name}</b>${IM[x.img]?`<img src="${IM[x.img]}" alt="">`:''}</div>`;
+   m.innerHTML=`<div class="duog">${card('Partner 1',s.ex)}${card('Partner 2',q)}</div>`;$('psub').textContent=s.sub.replace(/ · (Right|Left) side/,'').replace('Switch sides','');$('pnext').textContent=''}}
  {const pb=$('pbench');pb.innerHTML=s.bn?`${BNI[s.bn]?`<img src="${IM[BNI[s.bn]]}" alt="">`:''}<span>${s.k==='warm'?'Set 1 setup':'Set up now'}<b>${s.bn}</b></span>`:''}
  $('pcue').textContent=s.img?s.cue:s.k==='work'?((tips(s)||[''])[0]):s.k==='ready'&&s.ex?s.ex.steps[0]:(s.k==='rest'&&s.nx&&s.nx.ex?s.nx.ex.setup:'');
  {const t=s.k==='ready'?s:s.k==='rest'&&s.nx&&s.nx.k==='work'?s.nx:null;$('pwatch').innerHTML=t&&t.rd===0&&t.ex?watch(VID[t.ex.vk]?t.ex.vk:t.ex.img):''}
- $('pnext').textContent=s.nx&&s.k!=='rest'?'Next: '+s.nx.name:'';$('ptbar').style.background=COL[s.k];paint()}
+ $('pnext').textContent=s.nx&&s.k!=='rest'?(MODE==='g'&&s.p2&&s.nx.blk===s.blk?'Next: swap stations':'Next: '+s.nx.name):'';$('ptbar').style.background=COL[s.k];paint()}
 function tips(s){const e=s.ex;if(!e||s.img)return null;return[...e.steps,'Keep: '+e.keep,'Avoid: '+e.avoid]}
 function paint(){const s=PL.S[PL.i];if(s.k==='work'){const T=tips(s);if(T){const n=Math.min(T.length-1,Math.floor((s.dur*1000-PL.left)/9000)),t=T[Math.max(0,n)],el=$('pcue');if(el.textContent!==t){el.textContent=t;el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade')}}}$('pleft').innerHTML=fmt(s.after*1000+PL.left)+'<small>left</small>';$('pclock').textContent=fmt(PL.left);$('ptbar').style.width=(100*PL.left/(s.dur*1000))+'%';
  $('ppt').textContent=PL.run?'Pause':(PL.i===0&&PL.left===s.dur*1000?'Start':'Play');$('ppi').innerHTML=PL.run?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 5v14l12-7z"/>'}
