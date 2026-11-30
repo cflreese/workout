@@ -84,7 +84,38 @@ ol{margin:0;padding-left:22px}ol li{margin-bottom:4px}
 .pc span{display:flex;justify-content:space-between;gap:8px;font:800 13px Inter,sans-serif;color:#FF5500;text-transform:uppercase;letter-spacing:.6px}.pc span small{font:500 12px Inter,sans-serif;color:#A2A8B1;text-transform:none;letter-spacing:0}
 .pc b{font:800 22px/1.1 'Barlow Condensed',sans-serif;color:#fff;margin:2px 0 6px}
 .pc img{flex:1;min-height:0;width:100%;object-fit:contain;background:#fff;border-radius:10px}.pc small.sd{color:#fff;background:#FF5500;border-radius:6px;padding:1px 8px;font-weight:700}
-#player.duo .pname,#player.duo .pk{display:none}
+#player.duo .pname,#player.duo .pk,#player.duo .pw{display:none}
+#player.duo .big{font-size:clamp(48px,14vw,72px)}
+.rot{display:none}
+@media (orientation:portrait) and (max-width:600px){#player.duo .rot{display:block;font:600 13px Inter,sans-serif;color:#0E1013;background:#FF5500;border-radius:8px;padding:4px 10px;margin:4px 0;width:fit-content}}
+@media (orientation:landscape) and (max-height:520px){
+#player.duo:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto;column-gap:14px;row-gap:2px;padding:max(6px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#player.duo>.ptop{grid-column:1/-1;grid-row:1}#player.duo #pleft{font-size:22px}#player.duo .ptop .x{width:36px;height:36px}
+#player.duo>.rdots{grid-column:1/-1;grid-row:2;margin:2px 0 4px}#player.duo .rdots .rg span{font-size:11px}
+#player.duo>.media{grid-column:1;grid-row:3/-1;margin:0;height:100%;min-height:0}
+#player.duo .duog{grid-template-rows:1fr;grid-template-columns:1fr 1fr;height:100%;gap:8px}
+#player.duo .pc{padding:6px}#player.duo .pc b{font-size:18px;margin:0 0 4px}#player.duo .pc span{font-size:11px}
+#player.duo>.chip{grid-column:2;grid-row:3;justify-self:start;font-size:15px}
+#player.duo>.psub{grid-column:2;grid-row:4;font-size:13px}
+#player.duo>.pbench{grid-column:2;grid-row:5;justify-self:stretch;margin:2px 0;padding:4px 8px}#player.duo .pbench img{width:36px;height:36px}#player.duo .pbench span b{font-size:14px}#player.duo .pbench li{font-size:12px}
+#player.duo>.clock{grid-column:2;grid-row:6;align-self:center;margin:0}#player.duo .big{font-size:56px}
+#player.duo>.tbar{grid-column:2;grid-row:7}
+#player.duo>.next{display:none}
+#player.duo>.ctl{grid-column:2;grid-row:8;margin-top:6px}#player.duo .ctl button{min-height:48px;font-size:12px;padding:4px}#player.duo .ctl svg{width:18px;height:18px}
+}#player.duo .clock{margin:2px 0}
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+#player.duo:not([hidden]){grid-template-columns:1fr;grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto auto auto;row-gap:4px}
+#player.duo>.ptop{grid-column:1;grid-row:1}#player.duo>.rdots{grid-column:1;grid-row:2}
+#player.duo>.chip{grid-column:1;grid-row:3;justify-self:start}
+#player.duo>.psub{grid-column:1;grid-row:4;justify-self:start}
+#player.duo>.pbench{grid-column:1;grid-row:3/5;justify-self:end;align-self:center;margin:0}
+#player.duo>.media{grid-column:1;grid-row:5;height:100%;margin:6px 0}
+#player.duo>.clock{grid-column:1;grid-row:6}#player.duo .big{font-size:64px}
+#player.duo>.tbar{grid-column:1;grid-row:7}
+#player.duo>.next{grid-column:1;grid-row:8}
+#player.duo>.ctl{grid-column:1;grid-row:9;margin-top:6px}
+#player.duo .duog{height:100%;align-content:stretch}#player.duo .pc img{flex:1 1 auto;height:auto;max-height:none}
+}
 #player.duo .media{margin:8px 0}
 @media (min-width:900px) and (min-aspect-ratio:5/4){.duog{grid-template-rows:auto;grid-template-columns:1fr 1fr;align-content:center}.pc img{flex:0 0 auto;height:auto;max-height:52vh}.pc b{font-size:32px}.pc span{font-size:15px}}
 #pname[data-p1]:not([data-p1=""])::before{content:attr(data-p1);display:block;font:700 13px Inter,sans-serif;color:#FF5500;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
@@ -93,7 +124,7 @@ ol{margin:0;padding-left:22px}ol li{margin-bottom:4px}
 .mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.mode button{min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 17px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.mode button small{font:600 12px Inter,sans-serif;color:var(--sub)}.mode button[aria-pressed=true]{border-color:#FF5500;background:#FF5500;color:#fff}.mode button[aria-pressed=true] small{color:#fff}.mnote{margin:8px 0 0;font:500 14px Inter,sans-serif;color:var(--sub)}
 .bnch img{height:44px;width:44px;object-fit:contain;background:#fff;border-radius:7px}
 .ezimg{display:block;width:100%;max-width:420px;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:#fff}
-.pbench{display:flex;align-items:center;gap:12px;margin-top:10px;padding:6px 14px 6px 6px;width:fit-content;border-radius:12px;background:#1E2128;border:1px solid #2A2E35}.pbench:empty{display:none}.pbench img{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:8px}.pbench span{display:flex;flex-direction:column;font:600 13px Inter,sans-serif;color:#A2A8B1}.pbench b{font:700 18px Inter,sans-serif;color:#EDEEF0}
+.pbench{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:8px 12px 8px 8px;width:fit-content;max-width:100%;border-radius:12px;background:#1E2128;border:1px solid #2A2E35}.pbench:empty{display:none}.pbench .sut{display:flex;align-items:center;gap:12px}.pbench img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px}.pbench span{display:flex;flex-direction:column;font:600 13px Inter,sans-serif;color:#A2A8B1}.pbench span b{font:700 18px Inter,sans-serif;color:#EDEEF0}.pbench ul{list-style:none;margin:0;padding:0 0 0 4px;display:grid;gap:3px}.pbench li{display:flex;justify-content:space-between;gap:14px;font:500 15px Inter,sans-serif;color:#EDEEF0}.pbench li em{font-style:normal;font-weight:700;color:#FF5500;white-space:nowrap}
 @keyframes tipin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.pk.fade{animation:tipin .35s ease-out}
 @media (min-width:900px){
  .top,.tabs,main{zoom:1.3}
@@ -218,7 +249,7 @@ ol{margin:0;padding-left:22px}ol li{margin-bottom:4px}
 <div class="rdots" id="rdots" aria-label="Round progress"></div>
 <span class="chip" id="pchip"></span>
 <div class="pname" id="pname"></div>
-<div class="psub" id="psub"></div><div class="ppart" id="ppart"></div><div class="pbench" id="pbench"></div>
+<div class="rot">↻ Turn your phone sideways for a bigger view</div><div class="psub" id="psub"></div><div class="ppart" id="ppart"></div><div class="pbench" id="pbench"></div>
 <div class="media" id="pmedia"></div>
 <div class="clock"><span class="big" id="pclock">0:45</span></div>
 <div class="tbar"><i id="ptbar"></i></div>
@@ -330,7 +361,8 @@ Object.keys(EX).forEach(k=>Object.assign(EX[k],EZ[k]||{}));
 const EZI={'A-1A':'E-A-1A','A-2A':'E-A-2A','C-2A':'E-C-2A','N-RL':'E-C-2A','N-HT':'E-N-HT','C-1A':'E-C-1A','C-F3':'E-C-F3'};
 const BNI={'Flat bench':'BN-flat','Bench at 30–45°':'BN-30','Bench at 45–60°':'BN-45','Bench upright':'BN-up','Sit on the bench end':'BN-flat','Bench any angle':'BN-flat'};
 const IMA={'G-PU':'E-A-1A','G-CGPU':'E-A-1A','G-TBS':'E-A-2A','G-RLB':'E-C-2A'};
-const UX=1;const U=(k,code,dose)=>({...EX[k],code,vk:k,img:IMA[k]||k,dose:dose||EX[k].dose});
+const UX=1;const ONE=['C-1A','A-2A','N-HT','B-3B','C-3B','C-F1'],NONE=['N-MC','N-PL','C-F3'],DBN=e=>NONE.includes(e.vk)?'no weight':ONE.includes(e.vk)?'1 dumbbell':'2 dumbbells';
+const U=(k,code,dose)=>({...EX[k],code,vk:k,img:IMA[k]||k,dose:dose||EX[k].dose});
 let DAYS={
 A:[["Set 1","A then B · 30 s rest between rounds",[U('A-1A','1A'),U('C-1A','1B')],"Flat bench"],
 ["Set 2","A then B · 30 s rest between rounds",[U('A-2A','2A'),U('N-RL','2B')],"No bench needed"],
@@ -415,14 +447,14 @@ const WARM=[['Warm-up','Your choice of moves. Loosen up shoulders, hips and legs
 const COOL=[['Cool-down','Your choice of stretches. Focus on whatever feels tight.',300]];
 const VOICE=false;
 function buildW(d,WORK){const S=[];let cb=-1,cr=0,ce=0,cn=1;const P=o=>S.push(Object.assign(o,{blk:cb,rd:cr,ei:ce,ne:cn}));
- WARM.forEach(([n,t,s],i)=>P({k:'warm',bn:DAYS[d][0][3],name:n,cue:t,dur:s,sub:'5 minutes · your choice'}));
+ WARM.forEach(([n,t,s],i)=>P({k:'warm',bn:DAYS[d][0][3],ns:DAYS[d][0][2],name:n,cue:t,dur:s,sub:'5 minutes · your choice'}));
  const NG=DAYS[d].length;DAYS[d].forEach(([g,,list],gi)=>{cb=gi;cn=list.length;const T={uni:20,fw:WORK};const fin=g==='Finisher',R=3;
   for(let r=0;r<R;r++){cr=r;list.forEach((e,ei)=>{ce=ei;const p2=MODE==='g'?list[fin?(ei+1)%list.length:(ei+1)%2]:null;const uni=e.dose.includes('each side')||!!(p2&&p2.dose.includes('each side')),sides=uni?['Right side','Left side']:[''];
    sides.forEach((sd,si)=>{const pv=S[S.length-1],sub=`${g} · Round ${r+1} of ${R}${sd?' · '+sd:''}`;
     if(si>0)P({k:'switch',name:e.name,ex:e,p2,dur:5,sub:'Switch sides'});
     else if(pv&&pv.k!=='rest')P({k:'ready',name:e.name,ex:e,p2,dur:pv.k==='warm'?30:15,sub});
     P({k:'work',name:e.name,ex:e,p2,dur:uni?T.uni:(fin?T.fw:WORK),sub,cue:e.keep})})});
-   const big=r===R-1&&gi<NG-1;P({k:'rest',name:'Rest',dur:big?120:30,bn:big?DAYS[d][gi+1][3]:null,sub:big?`${g} done · next: ${DAYS[d][gi+1][0]}`:`${g} · Round ${r+1} of ${R} done`,mark:list.map(e=>(MODE==='g'?'g':'')+d+e.code),round:r})}});
+   const big=r===R-1&&gi<NG-1;P({k:'rest',name:'Rest',dur:big?120:30,bn:big?DAYS[d][gi+1][3]:null,ns:big?DAYS[d][gi+1][2]:null,sub:big?`${g} done · next: ${DAYS[d][gi+1][0]}`:`${g} · Round ${r+1} of ${R} done`,mark:list.map(e=>(MODE==='g'?'g':'')+d+e.code),round:r})}});
  cb=99;COOL.forEach(([n,t,s],i)=>P({k:'cool',name:n,cue:t,dur:s,sub:'5 minutes · your choice'}));
  S.forEach((s,i)=>{s.nx=S.slice(i+1).find(x=>x.k==='work'||x.k==='warm'||x.k==='cool')});return S}
 const sum=S=>S.reduce((a,x)=>a+x.dur,0);
@@ -492,10 +524,10 @@ function show(){const s=PL.S[PL.i];$('pday').textContent=PL.day==='F'?'Full Body
  $('pname').textContent=s.k==='rest'?'Rest':s.name;$('pname').dataset.p1='';$('psub').textContent=s.sub;
  const ex=s.k==='rest'?(s.nx&&s.nx.ex):s.ex,m=$('pmedia');
  m.innerHTML=s.img?`<img src="img/${s.img}.jpg?v=3" alt="${s.name}" onerror="this.remove();document.getElementById('wtxt').hidden=false;document.getElementById('pcue').textContent=''"><p class="txt" id="wtxt" hidden>${s.cue}</p>`:ex?`${IM[ex.img]?`<img src="${IM[ex.img]}" alt="${ex.name}">`:`<p class="txt">${ex.name}<br><small style="color:#8A9099;font-size:14px">Picture coming soon</small></p>`}${s.k==='rest'?'<span class="lab">Next up: '+ex.name+'</span>':''}`:`<p class="txt">${s.k==='rest'?'Breathe. Shake it out.':s.cue||''}</p>`;
- {const q=s.k==='rest'?null:s.p2,duo=MODE==='g'&&!!q;$('ppart').innerHTML='';pl.classList.toggle('duo',duo);
+ {const rn=s.k==='rest'&&s.nx&&s.nx.p2,q=s.k==='rest'?(rn?s.nx.p2:null):s.p2,duo=MODE==='g'&&!!q;$('ppart').innerHTML='';pl.classList.toggle('duo',duo);
   if(duo){const side=s.k==='switch'?'Switch sides':(s.sub.match(/(Right|Left) side/)||[''])[0],tag=x=>side?(x.dose.includes('each side')?`<small class="sd">${side}</small>`:'<small>keep going</small>'):'',card=(lab,x)=>`<div class="pc"><span>${lab}${tag(x)}</span><b>${x.name}</b>${IM[x.img]?`<img src="${IM[x.img]}" alt="">`:''}</div>`;
-   m.innerHTML=`<div class="duog">${card('Partner 1',s.ex)}${card('Partner 2',q)}</div>`;$('psub').textContent=s.sub.replace(/ · (Right|Left) side/,'').replace('Switch sides','');$('pnext').textContent=''}}
- {const pb=$('pbench');pb.innerHTML=s.bn?`${BNI[s.bn]?`<img src="${IM[BNI[s.bn]]}" alt="">`:''}<span>${s.k==='warm'?'Set 1 setup':'Set up now'}<b>${s.bn}</b></span>`:''}
+   m.innerHTML=`<div class="duog">${card(rn?'Partner 1 · next':'Partner 1',rn?s.nx.ex:s.ex)}${card(rn?'Partner 2 · next':'Partner 2',q)}</div>`;$('psub').textContent=s.sub.replace(/ · (Right|Left) side/,'').replace('Switch sides','');$('pnext').textContent=''}}
+ {const pb=$('pbench');pb.innerHTML=s.bn?`<div class="sut">${BNI[s.bn]?`<img src="${IM[BNI[s.bn]]}" alt="">`:''}<span>Set up now${s.k==='warm'?' · Set 1':''}<b>${s.bn}</b></span></div>${s.ns?`<ul>${s.ns.map(e=>`<li><b>${e.name}</b><em>${DBN(e)}</em></li>`).join('')}</ul>`:''}`:''}
  $('pcue').textContent=s.img?s.cue:s.k==='work'?((tips(s)||[''])[0]):s.k==='ready'&&s.ex?s.ex.steps[0]:(s.k==='rest'&&s.nx&&s.nx.ex?s.nx.ex.setup:'');
  {const t=s.k==='ready'?s:s.k==='rest'&&s.nx&&s.nx.k==='work'?s.nx:null;$('pwatch').innerHTML=t&&t.rd===0&&t.ex?watch(VID[t.ex.vk]?t.ex.vk:t.ex.img):''}
  $('pnext').textContent=s.nx&&s.k!=='rest'?(MODE==='g'&&s.p2&&s.nx.blk===s.blk?'Next: swap stations':'Next: '+s.nx.name):'';$('ptbar').style.background=COL[s.k];paint()}
@@ -504,11 +536,11 @@ function paint(){const s=PL.S[PL.i];if(s.k==='work'){const T=tips(s);if(T){const
  $('ppt').textContent=PL.run?'Pause':(PL.i===0&&PL.left===s.dur*1000?'Start':'Play');$('ppi').innerHTML=PL.run?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 5v14l12-7z"/>'}
 function go(n,auto){if(n<0)n=0;if(n>=PL.S.length){finish();return}
  const s0=PL.S[PL.i];if(auto&&s0&&s0.k==='rest'&&s0.mark){s0.mark.forEach(k=>{const a=store[k]||[];if(!a.includes(s0.round))store[k]=[...a,s0.round]});save()}
- PL.i=n;PL.left=PL.S[n].dur*1000;PL.sec=-1;if(PL.run){cue(PL.S[n].k);announce()}show()}
+ PL.i=n;PL.left=PL.S[n].dur*1000;PL.sec=-1;if(PL.run){if(!(PL.S[n].k==='work'&&PL.S[n-1]&&PL.S[n-1].k==='switch'))cue(PL.S[n].k);announce()}show()}
 function tick(){if(!PL.run)return;const now=performance.now();PL.left-=now-PL.last;PL.last=now;
  while(PL.left<=0&&PL.run){const over=-PL.left;go(PL.i+1,true);if(PL.done)return;PL.left-=over}
  const sec=Math.ceil(PL.left/1000),s=PL.S[PL.i];if(sec!==PL.sec){PL.sec=sec;const nx=PL.S[PL.i+1];if(sec<=5&&sec>=1&&s.k!=='switch'&&!(nx&&nx.k==='switch'))tone(440,.09);if(sec===60&&s.dur>=120)say('One minute left');if(sec===10&&s.dur>=30&&(s.k==='rest'||s.k==='work'))say(s.k==='rest'?'10 seconds':'10 seconds left')}paint()}
-function play(){if(PL.done)return;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}try{PL.ac=PL.ac||new (window.AudioContext||window.webkitAudioContext)();PL.ac.resume()}catch(e){}
+function play(){if(PL.done)return;if(MODE==='g'){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}try{PL.ac=PL.ac||new (window.AudioContext||window.webkitAudioContext)();PL.ac.resume()}catch(e){}
  const fresh=PL.left===PL.S[PL.i].dur*1000;PL.run=true;PL.last=performance.now();if(fresh)announce();else say('Go.');wake();clearInterval(PL.t);PL.t=setInterval(tick,200);paint()}
 function pause(){PL.run=false;clearInterval(PL.t);try{PL.wl&&PL.wl.release()}catch(e){}paint()}
 function finish(){PL.run=false;PL.done=true;clearInterval(PL.t);tone(660,.2);tone(880,.2,.22);tone(1100,.4,.44);say('Workout complete. Great job.');$('pchip').textContent='DONE';$('pchip').style.background='#EDEEF0';$('pname').textContent='Workout complete';$('psub').textContent=`${PL.day==='F'?'Full Body':'Day '+PL.day} finished`;$('pmedia').innerHTML='<p class="txt">Nice work. Drink some water.</p>';$('pclock').textContent='0:00';$('pcue').textContent='';$('pnext').textContent='';dots(true);$('pleft').innerHTML='0:00<small>left</small>';$('ppt').textContent='Done'}
