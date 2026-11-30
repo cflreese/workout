@@ -237,7 +237,22 @@ ol{margin:0;padding-left:22px}ol li{margin-bottom:4px}
 #player.swapping .pswap{margin:6px 0 4px}
 }
 @media (orientation:landscape) and (max-height:520px){#player.swapping .pswap b{font-size:18px!important;white-space:normal;line-height:1.05}#player.swapping .ptag{display:flex!important;grid-column:2;grid-row:3;justify-self:end;margin:0!important}#player.swapping .ptag span{font-size:13px;padding:3px 8px}#player.swapping>.psub{padding-right:0;font-size:12px;min-height:0}}
-</style>
+
+@media (min-width:900px) and (min-height:521px) and (min-aspect-ratio:5/4){
+#player.duo:not([hidden]){grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto!important}
+#player.duo>.chip{grid-row:3!important;align-self:center}
+#player.duo>.psub{grid-row:3!important;margin-left:170px!important;align-self:center;min-height:0!important}
+#player.duo>.ptag{grid-row:3!important;align-self:center}
+#player.duo>.media{grid-row:4!important;margin:6px 0 4px!important}
+#player.duo>.pswap,#player.duo>.clock{grid-row:5!important}
+#player.duo>.tbar{grid-row:6!important}
+#player.duo>.next{display:none!important}
+#player.duo>.ctl{grid-row:7!important}
+#player.duo .big{font-size:54px}
+#player.duo .pc b{font-size:26px}
+#player.swapping .pswap{padding:4px!important}
+#player.swapping .pswap b{font-size:46px!important}#player.swapping .pswap span{font-size:56px!important}
+}</style>
 </head>
 <body>
 <header class="top">
