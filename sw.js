@@ -1,4 +1,4 @@
-const C='dms-v78';
+const C='dms-v79';
 const CORE=['./','./index.html','./manifest.json','./icon-180.png','./icon-512.png'];
 const FB='https://www.gstatic.com/firebasejs/';
 const FBF=['firebase-app.js','firebase-auth.js','firebase-firestore.js'].map(f=>FB+'12.7.0/'+f);
