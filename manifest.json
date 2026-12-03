@@ -4,8 +4,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#15171B",
- "theme_color": "#15171B",
+ "background_color": "#0B0B0C",
+ "theme_color": "#0B0B0C",
  "icons": [
   {
    "src": "icon-180.png",
@@ -15,7 +15,9 @@
   {
    "src": "icon-512.png",
    "sizes": "512x512",
-   "type": "image/png"
+   "type": "image/png",
+   "purpose": "any"
   }
- ]
+ ],
+ "description": "45-minute follow-along workouts with dumbbells or bodyweight. Tracks your sets and tells you when to progress."
 }
